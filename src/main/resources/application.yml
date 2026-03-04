@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/ecommerce_db?createDatabaseIfNotExist=true
+    username: root
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  mail:
+    host: localhost
+    port: 1025
+
+app:
+  jwt:
+    secret: VGhpc0lzQVN0cm9uZ0Jhc2U2NFNlY3JldEtleUZvckpXVDEyMzQ1Njc4OTA=
+    expiration-ms: 86400000
+
+logging:
+  level:
+    com.ecommerce: INFO
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

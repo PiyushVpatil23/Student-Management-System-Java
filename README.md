@@ -1,50 +1,44 @@
-# 🎓 Student Management System (Java + MySQL)
+# Enterprise-Level E-Commerce Backend System
 
-A console-based Student Management System developed using Core Java and MySQL.
-The application performs CRUD operations using JDBC for database connectivity.
+Spring Boot backend implementing enterprise-ready e-commerce APIs with secure JWT authentication, role-based authorization, cart and order processing, payment simulation, email notifications, exception handling, and pageable API design.
 
----
-
-## 🚀 Features
-
-- Add Student
-- View Students
-- Delete Student
-- MySQL Database Integration
-- Persistent Data Storage
-
----
-
-## 🛠 Technologies Used
-
-- Java (Core Java, OOP)
-- JDBC
+## Tech Stack
+- Java 17
+- Spring Boot 3
+- Spring Security + JWT
+- Spring Data JPA / Hibernate
 - MySQL
-- VS Code
-- Git & GitHub
+- REST APIs
+- Swagger OpenAPI
+- Docker-ready structure (optional)
 
----
+## Features
+- User registration and login with JWT token issuance
+- Role-based access control (`ROLE_ADMIN`, `ROLE_USER`)
+- Product management APIs (admin protected)
+- Cart APIs for authenticated users
+- Order placement with stock validation
+- Payment simulation workflow with order logs
+- Email notification service for order confirmation
+- Global exception handling with consistent JSON errors
+- Pagination and sorting for product and order listing
+- Layered architecture (`controller`, `service`, `repository`, `entity`, `security`)
 
-## 🗄 Database Structure
+## API Groups
+- `/api/auth` - register/login
+- `/api/products` - listing + admin CRUD
+- `/api/cart` - cart operations
+- `/api/orders` - order placement and history
 
-Database: `student_db`
+## Running Locally
+```bash
+mvn spring-boot:run
+```
 
-Table: `students`
+### Swagger UI
+- `http://localhost:8080/swagger-ui.html`
 
-| Column | Type |
-|--------|------|
-| id     | INT (Primary Key) |
-| name   | VARCHAR(50) |
-| branch | VARCHAR(50) |
-| year   | INT |
-| email  | VARCHAR(50) |
-
----
-
-## ▶️ How to Run
-
-1. Start MySQL (XAMPP)
-2. Create database and table
-3. Add MySQL Connector/J
-4. Compile and run:
-
+## Default Notes
+- Configure MySQL and credentials in `src/main/resources/application.yml`.
+- JWT secret is base64 encoded and can be replaced for production.
+- Mail sending gracefully falls back to logs when SMTP server is unavailable.
